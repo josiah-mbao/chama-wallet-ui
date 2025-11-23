@@ -79,3 +79,132 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
 }
+
+/* Custom Toast Styles */
+.toaster {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.toaster [data-sonner-toast][data-type="success"] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+}
+
+.toaster [data-sonner-toast][data-type="error"] {
+  background-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+  border-color: hsl(var(--destructive));
+}
+
+.toaster [data-sonner-toast][data-type="warning"] {
+  background-color: hsl(38 92% 50%);
+  color: hsl(38 9% 12%);
+  border-color: hsl(38 92% 50%);
+}
+
+.toaster [data-sonner-toast][data-type="info"] {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  border-color: hsl(var(--secondary));
+}
+
+.toaster [data-sonner-toast][data-type="loading"] {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  border-color: hsl(var(--muted));
+}
+
+/* Enhanced focus ring for toasts */
+.toaster [data-sonner-toast]:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Better accessibility for toast close button */
+.toaster [data-sonner-toast] [data-close-button] {
+  background: transparent;
+  border: none;
+  color: currentColor;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.toaster [data-sonner-toast] [data-close-button]:hover,
+.toaster [data-sonner-toast] [data-close-button]:focus {
+  opacity: 1;
+}
+
+/* Ensure toasts don't interfere with screen readers */
+.toaster [data-sonner-toast] {
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .toaster {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 2rem) !important;
+  }
+}
+
+/* Animations for toast entries/exits */
+@keyframes sonner-slide-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sonner-slide-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.toaster [data-sonner-toast] {
+  animation: sonner-slide-in 0.3s ease-out;
+}
+
+.toaster [data-sonner-toast][data-state="exiting"] {
+  animation: sonner-slide-out 0.2s ease-in;
+}
+
+/* Dark mode animations & transitions */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Theme-specific overrides */
+.dark {
+  color-scheme: dark;
+}
+
+/* Fix for theme transition smoothness */
+html {
+  color-scheme: light dark;
+}
+
+/* Focus ring for better accessibility in all themes */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 2px;
+}

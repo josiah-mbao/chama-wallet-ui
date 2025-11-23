@@ -14,6 +14,7 @@ import {
   LogOut,
   PlusCircle,
 } from 'lucide-react';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 const navigation = [
   {
@@ -117,20 +118,25 @@ export function DashboardSidebar() {
       {/* User Info & Logout */}
       <div className="border-t border-border p-4 space-y-3">
         {/* User Profile */}
-        <div className="flex items-center space-x-3 px-3 py-2 rounded-md bg-muted/50">
-          <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
-            <span className="text-sm font-semibold text-primary-foreground">
-              {user?.user.email?.[0]?.toUpperCase() || 'U'}
-            </span>
+        <div className="flex items-center justify-between px-3 py-2 rounded-md bg-muted/50">
+          <div className="flex items-center space-x-3">
+            <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
+              <span className="text-sm font-semibold text-primary-foreground">
+                {user?.user.email?.[0]?.toUpperCase() || 'U'}
+              </span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium truncate">
+                {user?.user.email?.split('@')[0]}
+              </p>
+              <p className="text-xs text-muted-foreground capitalize">
+                {user?.user.role}
+              </p>
+            </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">
-              {user?.user.email?.split('@')[0]}
-            </p>
-            <p className="text-xs text-muted-foreground capitalize">
-              {user?.user.role}
-            </p>
-          </div>
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
         </div>
 
         {/* Logout Button */}

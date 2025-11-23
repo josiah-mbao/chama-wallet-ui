@@ -4,6 +4,7 @@ import { Providers } from "@/lib/providers";
 import ErrorBoundary from "@/components/error-boundary";
 import { InstallPrompt } from "@/components/pwa/install-prompt";
 import { SkipLink } from "@/components/ui/skip-link";
+import { Toaster } from "@/hooks/use-toast";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,6 +47,7 @@ export default function RootLayout({
           <Providers>
             {children}
             <InstallPrompt />
+            <Toaster />
           </Providers>
         </ErrorBoundary>
       </body>

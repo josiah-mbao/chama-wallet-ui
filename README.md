@@ -4,8 +4,10 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0.0-blue)](https://typescriptlang.org/)
 [![PWA](https://img.shields.io/badge/PWA-Ready-green)](https://web.dev/what-are-pwas/)
 [![Jest](https://img.shields.io/badge/Tested_with_Jest-blueviolet)](https://jestjs.io/)
+[![Framer Motion](https://img.shields.io/badge/Animated_with-Framer_Motion-orange)](https://www.framer.com/motion/)
+[![WCAG AA](https://img.shields.io/badge/A11y-WCAG_2.1_AA-brightgreen)](https://www.w3.org/WAI/WCAG2A-Conformance)
 
-Real-time fintech frontend with authentication, dashboard, and PWA capabilities.
+Real-time fintech frontend with authentication, dashboard, PWA capabilities, and enterprise-grade animations & accessibility.
 
 ## ✨ Features
 
@@ -150,6 +152,92 @@ npm run build && npm start
 # Look for "Install" / "Add to Home Screen" option
 ```
 
+## 🎨 Advanced Animations & Micro-Interactions
+
+### Animation System
+- ✨ **Framer Motion Integration** - GPU-accelerated animations
+- 🎭 **20+ Preset Animations** - Fade, scale, slide, stagger effects
+- 🔄 **Interactive States** - Hover, tap, and focus animations
+- 📱 **Responsive Scaling** - Performance optimized for mobile
+- 🎯 **Accessibility Compliant** - Reduced motion support
+
+### Animated Components
+```tsx
+// Enhanced button variants
+<AnimatedButton animation="hover">Standard Hover</AnimatedButton>
+<AnimatedButton animation="bounce">Bouncy Button</AnimatedButton>
+<AnimatedSuccessButton onSuccess>✓ Success!</AnimatedSuccessButton>
+<AnimatedLoadingButton loading>Processing...</AnimatedLoadingButton>
+
+// Card with stagger entrance
+<StaggeredGrid>
+  <AnimatedCard variant="stagger">Card 1</AnimatedCard>
+  <AnimatedCard variant="stagger">Card 2</AnimatedCard>
+</StaggeredGrid>
+
+// Page transitions
+<PageTransition>
+  <YourPageContent />
+</PageTransition>
+```
+
+### Dashboard Micro-Interactions
+- 🎪 **Staggered Card Entrance** - Sequential card animations
+- 📊 **Live Status Indicators** - Pulsing, rotating, scaling icons
+- 🌈 **Themed Card Backgrounds** - Color-coded sections
+- 🖱️ **Hover Elevations** - Shadow + lift effects
+- 🔄 **Loading States** - Skeleton animations
+- 😊 **State Feedback** - Success/error animations
+
+### Animation Presets
+```tsx
+// Available animations
+fadeIn, fadeInUp, fadeInDown         // Fade effects
+scaleIn, scaleInHover               // Scale transformations
+slideInLeft, slideInRight           // Slide transitions
+staggerContainer, staggerItem       // Sequential animations
+buttonHover, cardHover              // Interactive states
+pulse, bounce                       // Attention-grabbing
+skeletonPulse                      // Loading indicators
+checkmark, errorShake               // Status feedback
+```
+
+### Performance Features
+- ⚡ **GPU Acceleration** - Hardware-accelerated transforms
+- 🎯 **Intersection Observer** - Viewport-triggered animations
+- 🔄 **Animation Controls** - Programmatic animation control
+- 📦 **Tree Shaking** - Minimal bundle size impact
+- ♿ **Reduced Motion** - Respects user preferences
+- 🌓 **Dark Mode** - Theme-aware animations
+
+### Using Animations in Components
+```tsx
+import { motion } from 'framer-motion';
+import { animations } from '@/lib/animations';
+
+export function MyComponent() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      whileHover={{ scale: 1.05 }}
+      className="my-component"
+    >
+      Animated Content
+    </motion.div>
+  );
+}
+```
+
+### Animation Best Practices
+- 🎯 **Purpose-Driven** - Every animation serves UX purpose
+- ⚡ **Performance-First** - GPU-accelerated, minimal JS
+- ♿ **Accessible** - Respects motion preferences
+- 📱 **Mobile-Optimized** - Touch-friendly, performant
+- 🎨 **Design-System** - Consistent timing and easing
+- 🔄 **Reusable** - Component-based animation system
+
 ## 🔧 Development
 
 ### Code Quality
@@ -248,4 +336,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Tailwind CSS 4** for efficient styling
 - **Progressive Web App** technology for native app experience
 - **Jest + Testing Library** for comprehensive testing
-

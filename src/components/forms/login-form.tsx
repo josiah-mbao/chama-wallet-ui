@@ -29,10 +29,22 @@ export function LoginForm() {
   };
 
   return (
-    <div className="grid gap-6">
-      <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
+    <div className="grid gap-6" role="main" aria-labelledby="login-heading">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="grid gap-4"
+        noValidate
+        aria-describedby="login-description"
+      >
+        <div className="mb-4">
+          <h1 id="login-heading" className="text-2xl font-semibold">Welcome Back</h1>
+          <p id="login-description" className="text-sm text-muted-foreground">
+            Enter your credentials to access your chama dashboard
+          </p>
+        </div>
+
         <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">Email address</Label>
           <Input
             id="email"
             type="email"
@@ -40,9 +52,12 @@ export function LoginForm() {
             disabled={isLoading}
             {...register('email')}
             className={errors.email ? 'border-destructive' : ''}
+            aria-describedby={errors.email ? 'email-error' : undefined}
           />
           {errors.email && (
-            <p className="text-sm text-destructive">{errors.email.message}</p>
+            <p id="email-error" className="text-sm text-destructive" role="alert">
+              {errors.email.message}
+            </p>
           )}
         </div>
 
@@ -56,6 +71,7 @@ export function LoginForm() {
               disabled={isLoading}
               {...register('password')}
               className={errors.password ? 'border-destructive pr-10' : 'pr-10'}
+              aria-describedby={errors.password ? 'password-error' : undefined}
             />
             <Button
               type="button"
@@ -64,30 +80,42 @@ export function LoginForm() {
               className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
               onClick={() => setShowPassword(!showPassword)}
               disabled={isLoading}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4" />
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-              <span className="sr-only">
-                {showPassword ? 'Hide password' : 'Show password'}
-              </span>
             </Button>
           </div>
           {errors.password && (
-            <p className="text-sm text-destructive">{errors.password.message}</p>
+            <p id="password-error" className="text-sm text-destructive" role="alert">
+              {errors.password.message}
+            </p>
           )}
         </div>
 
-        <Button type="submit" className="w-full" disabled={isLoading}>
-          {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Sign In
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={isLoading}
+          aria-describedby={isLoading ? 'loading-announcement' : undefined}
+        >
+          {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isLoading ? 'Signing in...' : 'Sign In'}
         </Button>
+
+        {isLoading && (
+          <div id="loading-announcement" aria-live="polite" className="sr-only">
+            Signing in, please wait...
+          </div>
+        )}
       </form>
 
       <div className="text-center text-sm">
-        Don't have an account?{' '}
+        Don&lsquo;t have an account?{' '}
         <Link
           href="/auth/register"
           className="underline underline-offset-4 hover:text-primary"

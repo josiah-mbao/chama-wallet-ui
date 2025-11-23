@@ -3,9 +3,12 @@
 import { DashboardShell } from '@/components/dashboard/dashboard-shell';
 import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
+import { AnimatedCard, StaggeredGrid } from '@/components/ui/animated-card';
+import { motion } from 'framer-motion';
 import ErrorBoundary from '@/components/error-boundary';
 import { useAuth } from '@/hooks/use-auth';
-import { Loader2 } from 'lucide-react';
+import { Loader2, PiggyBank, DollarSign, Users, User } from 'lucide-react';
+import { animations } from '@/lib/animations';
 
 function DashboardContent() {
   const { user, isLoading, isAuthenticated } = useAuth();
@@ -120,43 +123,62 @@ function DashboardContent() {
             </div>
 
             {/* Quick Stats Cards */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg border bg-card p-6">
+            <StaggeredGrid>
+              <AnimatedCard variant="stagger" className="border-green-200 bg-green-50/50 dark:border-green-800 dark:bg-green-950/20">
                 <div className="flex items-center space-x-2">
-                  <div className="h-4 w-4 rounded-full bg-green-500" />
+                  <motion.div
+                    className="h-4 w-4 rounded-full bg-green-500"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
+                  />
                   <p className="text-sm font-medium">Active Chamas</p>
                 </div>
                 <p className="text-2xl font-bold mt-2">0</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   You own 0 chamas
                 </p>
-              </div>
+              </AnimatedCard>
 
-              <div className="rounded-lg border bg-card p-6">
+              <AnimatedCard variant="stagger" className="border-blue-200 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-950/20">
                 <div className="flex items-center space-x-2">
-                  <div className="h-4 w-4 rounded-full bg-blue-500" />
+                  <motion.div
+                    className="h-4 w-4 rounded-full bg-blue-500"
+                    animate={{ rotate: [0, 360] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+                  />
                   <p className="text-sm font-medium">Total Contributions</p>
                 </div>
                 <p className="text-2xl font-bold mt-2">KES 0</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   This month
                 </p>
-              </div>
+              </AnimatedCard>
 
-              <div className="rounded-lg border bg-card p-6">
+              <AnimatedCard variant="stagger" className="border-purple-200 bg-purple-50/50 dark:border-purple-800 dark:bg-purple-950/20">
                 <div className="flex items-center space-x-2">
-                  <div className="h-4 w-4 rounded-full bg-purple-500" />
+                  <motion.div
+                    className="h-4 w-4 rounded-full bg-purple-500"
+                    whileHover={{ scale: 1.1, rotate: 15 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+                  />
                   <p className="text-sm font-medium">Members</p>
                 </div>
                 <p className="text-2xl font-bold mt-2">0</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Active members
                 </p>
-              </div>
+              </AnimatedCard>
 
-              <div className="rounded-lg border bg-card p-6">
+              <AnimatedCard variant="stagger" className="border-orange-200 bg-orange-50/50 dark:border-orange-800 dark:bg-orange-950/20">
                 <div className="flex items-center space-x-2">
-                  <div className="h-4 w-4 rounded-full bg-orange-500" />
+                  <motion.div
+                    className="h-4 w-4 rounded-full bg-orange-500"
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      opacity: [0.8, 1, 0.8]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
                   <p className="text-sm font-medium">Role</p>
                 </div>
                 <p className="text-2xl font-bold mt-2 capitalize">
@@ -165,8 +187,8 @@ function DashboardContent() {
                 <p className="text-xs text-muted-foreground mt-1">
                   Your permissions
                 </p>
-              </div>
-            </div>
+              </AnimatedCard>
+            </StaggeredGrid>
 
             {/* Recent Activity / Quick Actions */}
             <div className="grid gap-4 md:grid-cols-2">

@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Providers } from "@/lib/providers";
 import ErrorBoundary from "@/components/error-boundary";
 import { InstallPrompt } from "@/components/pwa/install-prompt";
+import { SkipLink } from "@/components/ui/skip-link";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,6 +41,7 @@ export default function RootLayout({
         <meta name="msapplication-TileImage" content="/icons/icon-192x192.png" />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
+        <SkipLink />
         <ErrorBoundary>
           <Providers>
             {children}

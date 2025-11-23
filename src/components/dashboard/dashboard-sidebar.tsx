@@ -48,17 +48,25 @@ export function DashboardSidebar() {
   const { logout, user } = useAuth();
 
   return (
-    <div className="flex h-full w-64 flex-col bg-card border-r border-border">
+    <div
+      className="flex h-full w-64 flex-col bg-card border-r border-border"
+      aria-label="Main navigation"
+      role="navigation"
+    >
       {/* Logo & Brand */}
       <div className="flex h-16 items-center border-b border-border px-6">
-        <Link href="/dashboard" className="flex items-center space-x-2">
-          <PiggyBank className="h-8 w-8 text-primary" />
+        <Link
+          href="/dashboard"
+          className="flex items-center space-x-2"
+          aria-label="Chama Wallet - Go to dashboard home"
+        >
+          <PiggyBank className="h-8 w-8 text-primary" aria-hidden="true" />
           <span className="text-xl font-bold">Chama Wallet</span>
         </Link>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6 space-y-2">
+      <nav className="flex-1 px-4 py-6 space-y-2" aria-label="Application menu">
         <div className="space-y-2">
           <div className="px-3 py-2">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">

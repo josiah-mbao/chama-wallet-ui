@@ -17,8 +17,9 @@ interface BeforeInstallPromptEvent extends Event {
 export function InstallPrompt() {
   const { canInstall, installPWA } = useServiceWorker();
 
-  // Initialize dismissed state from localStorage
+  // Initialize dismissed state from localStorage - only on client side
   const [dismissed, setDismissed] = useState(() => {
+    if (typeof window === 'undefined') return false;
     const dismissedPrompt = localStorage.getItem('pwa-install-dismissed');
     return dismissedPrompt && Date.now() - parseInt(dismissedPrompt) < 24 * 60 * 60 * 1000;
   });
@@ -52,6 +53,7 @@ export function InstallPrompt() {
             size="sm"
             className="h-6 w-6 p-0 ml-2"
             onClick={handleDismiss}
+            aria-label="Dismiss"
           >
             <X className="h-3 w-3" />
           </Button>

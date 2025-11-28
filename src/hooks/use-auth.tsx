@@ -18,15 +18,36 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
-  // Initialize auth state on mount
+  // Fetch current user profile
+  const fetchUserProfile = async (): Promise<User | null> => {
+    try {
+      const userData: User = await apiClient.get(API_ENDPOINTS.USER_ME);
+      return userData;
+    } catch (error) {
+      console.error('Failed to fetch user profile:', error);
+      return null;
+    }
+  };
+
+  // Initialize auth state on mount - only on client side
   useEffect(() => {
+    if (typeof window === 'undefined') {
+      setIsLoading(false);
+      return;
+    }
+
     const initAuth = async () => {
       try {
         const token = apiClient.getToken();
         if (token) {
-          // TODO: Implement token validation and user info fetching
-          // For now, we'll set the user as authenticated with token
-          setUser({ user: {} as User, token }); // Temporary until we implement user fetching
+          // Validate token and fetch user profile
+          const userProfile = await fetchUserProfile();
+          if (userProfile) {
+            setUser({ user: userProfile, token });
+          } else {
+            // Token invalid or profile fetch failed
+            apiClient.clearToken();
+          }
         }
       } catch (error) {
         console.error('Auth initialization failed:', error);
@@ -42,26 +63,27 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const login = async (email: string, password: string): Promise<void> => {
     try {
       setIsLoading(true);
-      const tokenData: Token = await apiClient.post(API_ENDPOINTS.LOGIN, {
+      const tokenData: Token = await apiClient.post(API_ENDPOINTS.LOGIN, new URLSearchParams({
         username: email, // API expects username field
         password,
+      }), {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
       });
 
       apiClient.setToken(tokenData.access_token);
 
-      // TODO: Fetch user details after login
-      // For now, create a temporary user object
-      const tempUser: User = {
-        id: 0, // Will be replaced when we fetch user data
-        email,
-        role: 'member', // Will be replaced when we fetch user data
-        created_at: new Date().toISOString(),
-        is_active: true,
-      };
-
-      setUser({ user: tempUser, token: tokenData.access_token });
-      toast.success('Login successful!');
-      router.push('/dashboard');
+      // Fetch real user profile after successful login
+      const userProfile = await fetchUserProfile();
+      if (userProfile) {
+        setUser({ user: userProfile, token: tokenData.access_token });
+        toast.success('Login successful!');
+        router.push('/dashboard');
+      } else {
+        toast.error('Failed to load user profile. Please try again.');
+        apiClient.clearToken();
+      }
     } catch (error: unknown) {
       const apiError = error as APIError;
       const message = apiError.detail || 'Login failed. Please check your credentials.';

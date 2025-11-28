@@ -811,6 +811,98 @@ NEXT_PUBLIC_APP_ENV=production
 - Ensure responsive design
 - Test PWA functionality
 
+## 🌍 Environment Configuration
+
+This application supports multiple environments with different configurations for development, staging, and production deployments.
+
+### Available Environments
+
+| Environment | Purpose | Security Level |
+|------------|---------|----------------|
+| `development` | Local development | Minimal security, debug enabled |
+| `staging` | Testing/Preview | Full security, external logging |
+| `production` | Live application | Maximum security, full monitoring |
+
+### Configuration Files
+
+#### `.env.local` (Required)
+Copy `.env.example` to `.env.local` and configure:
+
+```bash
+# Required settings
+NEXT_PUBLIC_APP_ENV=development
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# Production only
+NEXT_PUBLIC_SENTRY_DSN=your_sentry_dsn
+NEXT_PUBLIC_GA_ID=your_google_analytics_id
+```
+
+#### Environment Features
+
+##### Development 🛠️
+- Debug logging enabled
+- Relaxed security headers
+- TypeScript error tolerance
+- Extended API timeouts
+
+##### Staging 🧪
+- Full security headers (CSP, HSTS)
+- Error reporting enabled
+- PWA features active
+- Performance optimizations
+
+##### Production 🚀
+- Maximum security (CSP, HSTS)
+- Analytics and monitoring
+- Optimized builds
+- Service worker registration
+
+### Deploying to Different Environments
+
+#### Vercel
+```bash
+# For production
+vercel --env NEXT_PUBLIC_APP_ENV=production
+
+# For staging
+vercel --env NEXT_PUBLIC_APP_ENV=staging --alias staging
+```
+
+#### Environment Variables by Platform
+
+##### Vercel
+Set in: `Project Settings > Environment Variables`
+
+##### Netlify
+Set in: `Site Settings > Environment Variables`
+
+##### Docker
+```bash
+# docker run with environment
+docker run -e NEXT_PUBLIC_APP_ENV=production your-app
+```
+
+### Feature Flags Table
+
+| Feature | Development | Staging | Production |
+|---------|-------------|---------|------------|
+| Debug Logging | ✅ | ❌ | ❌ |
+| Analytics | ❌ | ❌ | ✅ |
+| Error Reporting | ❌ | ✅ | ✅ |
+| PWA Features | ❌ | ✅ | ✅ |
+| CSP Security | ❌ | ✅ | ✅ |
+| HSTS Headers | ❌ | ❌ | ✅ |
+| Build Optimization | ❌ | ❌ | ✅ |
+
+### Testing Environment Configuration
+
+```bash
+# Test different environments
+NEXT_PUBLIC_APP_ENV=staging npm run build
+NEXT_PUBLIC_APP_ENV=production npm run build
+```
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -824,3 +916,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Tailwind CSS 4** for efficient styling
 - **Progressive Web App** technology for native app experience
 - **Jest + Testing Library** for comprehensive testing
+- **Environment-aware configuration system** for multi-environment SaaS deployments

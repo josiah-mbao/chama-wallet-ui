@@ -72,7 +72,7 @@ describe('InstallPrompt Component', () => {
     const user = userEvent.setup();
     render(<InstallPrompt />);
 
-    const dismissButton = screen.getByRole('button', { name: /close/i });
+    const dismissButton = screen.getByRole('button', { name: /dismiss/i });
     await user.click(dismissButton);
 
     // Component should be removed after dismiss

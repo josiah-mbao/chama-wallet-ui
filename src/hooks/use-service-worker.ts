@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { environment } from '../../config/environment';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -18,10 +19,8 @@ export function useServiceWorker() {
   const [isInstalled, setIsInstalled] = useState(false);
 
   useEffect(() => {
-    // Only register service worker in production and HTTPS
-    if ('serviceWorker' in navigator &&
-        process.env.NODE_ENV === 'production' &&
-        location.protocol === 'https:') {
+    // Only register service worker when PWA is enabled and in appropriate environment
+    if ('serviceWorker' in navigator && environment.features.pwa) {
       navigator.serviceWorker
         .register('/sw.js')
         .then((registration) => {

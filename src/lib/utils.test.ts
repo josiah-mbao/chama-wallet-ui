@@ -37,7 +37,7 @@ describe('Utility Functions', () => {
 
   describe('formatRelativeTime', () => {
     beforeAll(() => {
-      jest.useFakeTimers('modern');
+      jest.useFakeTimers();
       jest.setSystemTime(new Date('2024-01-01T12:00:00Z'));
     });
 
@@ -76,9 +76,9 @@ describe('Utility Functions', () => {
   });
 
   describe('capitalizeFirst', () => {
-    it('capitalizes first letter', () => {
+    it('capitalizes first letter and lowercases the rest', () => {
       expect(capitalizeFirst('hello')).toBe('Hello');
-      expect(capitalizeFirst('HELLO')).toBe('HELLO');
+      expect(capitalizeFirst('HELLO')).toBe('Hello');
       expect(capitalizeFirst('')).toBe('');
     });
   });

@@ -8,10 +8,11 @@ export function cn(...inputs: ClassValue[]) {
 
 // Format currency for Kenyan context
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-KE', {
-    style: 'currency',
-    currency: 'KES',
-  }).format(amount);
+  // Use fixed KES format for consistency across environments
+  return `KES ${amount.toLocaleString('en-KE', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 // Format date for display

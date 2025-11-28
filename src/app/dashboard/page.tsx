@@ -115,7 +115,7 @@ function DashboardContent() {
             {/* Welcome Header */}
             <div className="flex flex-col space-y-2">
               <h1 className="text-3xl font-bold tracking-tight">
-                Welcome back, {user?.user.email?.split('@')[0]}!
+                Welcome back, {user?.user.email}!
               </h1>
               <p className="text-muted-foreground">
                 Manage your chamas, track contributions, and grow your savings community.
